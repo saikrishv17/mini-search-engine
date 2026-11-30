@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minisearch"
+version = "0.1.0"
+description = "A small full-text search engine: inverted index, BM25 ranking, boolean and phrase queries."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+minisearch = "minisearch.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["minisearch*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
