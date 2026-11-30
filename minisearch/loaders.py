@@ -82,7 +82,9 @@ def iter_files(root: str | Path) -> Iterator[tuple[str, str, str]]:
             page = parse_html(raw, url)
             yield url, page.title or path.stem, page.text
         else:
-            yield url, _first_heading(raw) or path.stem, raw
+            title = _first_heading(raw)
+            body = raw.lstrip().split("\n", 1)[1] if title and "\n" in raw.strip() else raw
+            yield url, title or path.stem, body
 
 
 def _first_heading(text: str) -> str | None:
